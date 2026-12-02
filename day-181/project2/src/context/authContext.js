@@ -6,11 +6,11 @@ let Auth = createContext();
 
 export let AuthProvider = ({ children }) => {
   let [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(true);
   let hydrateUser = async () => {
     try {
       let res = await api.get('/api/auth/me');
-      console.log(res)
+      console.log(res);
 
       setUser(res.data.user);
     } catch (error) {
@@ -18,8 +18,8 @@ export let AuthProvider = ({ children }) => {
       if (error?.response?.status !== 401) {
         console.log('error in hydration', error);
       }
-    }finally{
-        setLoading(false)
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -27,7 +27,9 @@ export let AuthProvider = ({ children }) => {
     hydrateUser();
   }, []);
 
-  return <Auth.Provider value={{ user, setUser , loading}}>{children}</Auth.Provider>;
+  return (
+    <Auth.Provider value={{ user, setUser, loading }}>{children}</Auth.Provider>
+  );
 };
 
 export let useAuth = () => useContext(Auth);

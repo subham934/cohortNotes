@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useAuth } from "@/context/authContext";
-import { useRouter } from "next/navigation";
-import React, { useEffect } from "react";
+import { useAuth } from '@/context/authContext';
+import { useRouter } from 'next/navigation';
+import React, { useEffect } from 'react';
 
 const ProtectedRoute = ({ children }) => {
   const router = useRouter();
@@ -10,8 +10,8 @@ const ProtectedRoute = ({ children }) => {
   const { user, loading } = useAuth();
 
   useEffect(() => {
-    if (!user) {
-      router.replace("/login");
+    if (!loading && !user) {
+      router.replace('/login');
     }
   }, [user, loading, router]);
 
@@ -23,8 +23,6 @@ const ProtectedRoute = ({ children }) => {
       </div>
     );
   }
-
-
 
   return children;
 };
