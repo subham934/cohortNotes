@@ -24,6 +24,9 @@ const ProtectedRoute = ({ children }) => {
     );
   }
 
+    // Prevent flashing protected content
+  if (!user) return null;
+
   return children;
 };
 

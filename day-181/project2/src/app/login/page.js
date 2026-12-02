@@ -16,17 +16,12 @@ import { api } from '@/lib/api';
 import { useAuth } from '@/context/authContext';
 
 const page = () => {
+    let { hydrateUser } = useAuth();
   let router = useRouter();
-  const { user, setUser, loading } = useAuth();
 
   const [formData, setFormData] = useState({});
 
-  useEffect(() => {
-    if (!loading && user) {
-      router.replace('/home');
-    }
-  }, [user, loading, router]);
-
+ 
   let handleChange = (e) => {
     let { name, value } = e.target;
     setFormData({
@@ -39,8 +34,9 @@ const page = () => {
     e.preventDefault();
     try {
       let res = await api.post('/api/auth/login', formData);
-      setUser(res.data.user);
-      router.push('/home');
+      // setUser(res.data.user);
+      // router.push('/home');
+      hydrateUser();
     } catch (error) {
       console.log("Error in Login", error);
     }

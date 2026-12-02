@@ -1540,3 +1540,169 @@ export default page;
 ```
 
 
+=====================================================
+project2/src/context/authContext.js (updated)
+=====================================================
+
+```js
+'use client';
+import { createContext, useContext, useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { api } from '@/lib/api';
+
+let Auth = createContext();
+
+export let AuthProvider = ({ children }) => {
+  let router = useRouter();
+  let [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  let hydrateUser = async () => {
+    try {
+      let res = await api.get('/api/auth/me');
+      console.log(res);
+
+      setUser(res.data.user);
+      router.push('/home');
+    } catch (error) {
+      setUser(null);
+      if (error?.response?.status !== 401) {
+        console.log('error in hydration', error);
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    hydrateUser();
+  }, []);
+
+  return (
+    <Auth.Provider value={{ user, setUser, loading, hydrateUser }}>
+      {children}
+    </Auth.Provider>
+  );
+};
+
+export let useAuth = () => useContext(Auth);
+```
+
+what changed:
+- `useRouter` is now imported and used inside `AuthProvider`.
+- after `/api/auth/me` succeeds, `setUser(res.data.user)` is followed by `router.push('/home')`, so a user who is already logged in (valid cookie) is sent to `/home` automatically.
+- `hydrateUser` is now exposed through the context value (`{ user, setUser, loading, hydrateUser }`), so any component can call it via `useAuth()`.
+
+how it works:
+- `hydrateUser` is the single source of truth for "who is logged in". It asks the backend (`/api/auth/me`, the cookie is sent because of `withCredentials: true`), stores the user in state, and sets `loading` to `false` in `finally`.
+- on page load / refresh, `useEffect` runs it once, so auth state survives reloads.
+- if the request fails (401 = not logged in), `user` becomes `null`; only non-401 errors are logged.
+
+caution:
+- `router.push('/home')` runs on EVERY successful hydration, and the provider is in `layout.js`, so on a page refresh a logged-in user is pushed to `/home` even if they were on `/products`. Also `push` adds a history entry, so back button goes back to `/login`; `router.replace('/home')` would avoid that. A cleaner option is to redirect only from the login/register pages.
+
+
+=====================================================
+project2/src/app/login/page.js (updated)
+=====================================================
+
+```js
+const page = () => {
+  let { hydrateUser } = useAuth();
+  let router = useRouter();
+
+  const [formData, setFormData] = useState({});
+
+  let handleChange = (e) => {
+    let { name, value } = e.target;
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+  };
+
+  let handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      let res = await api.post('/api/auth/login', formData);
+      // setUser(res.data.user);
+      // router.push('/home');
+      hydrateUser();
+    } catch (error) {
+      console.log("Error in Login", error);
+    }
+  };
+
+  // ...JSX (form) is unchanged
+};
+```
+
+what changed:
+- the login page no longer takes `user`, `setUser`, `loading` from `useAuth()`, only `hydrateUser`.
+- the `useEffect` that redirected a logged-in user to `/home` was removed.
+- on submit, instead of `setUser(res.data.user)` + `router.push('/home')` (now commented out), it calls `hydrateUser()`.
+
+how it works (login flow):
+1. user submits the form -> `POST /api/auth/login`; backend sets the access/refresh token cookies.
+2. `hydrateUser()` calls `/api/auth/me` with those cookies, stores the user in context, and `router.push('/home')` (from authContext) moves the user to the home page.
+so login now reuses the same hydration logic instead of duplicating "set user + redirect" in the page.
+
+caution:
+- `hydrateUser()` is not awaited; fine here, but awaiting it is safer.
+- `router` and `useEffect` imports in this file are now unused by the logic (router is unused).
+- since the redirect effect was removed, a logged-in user can still open `/login` manually and see the form (it only redirects after a hydration, e.g. a refresh, which pushes to `/home`).
+
+
+=====================================================
+project2/src/components/ProtectedRoute.js (updated)
+=====================================================
+
+```js
+'use client';
+
+import { useAuth } from '@/context/authContext';
+import { useRouter } from 'next/navigation';
+import React, { useEffect } from 'react';
+
+const ProtectedRoute = ({ children }) => {
+  const router = useRouter();
+
+  const { user, loading } = useAuth();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.replace('/login');
+    }
+  }, [user, loading, router]);
+
+  // Loading State
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <h1 className="text-lg font-semibold">Loading...</h1>
+      </div>
+    );
+  }
+
+  // Prevent flashing protected content
+  if (!user) return null;
+
+  return children;
+};
+
+export default ProtectedRoute;
+```
+
+what changed:
+1. the redirect condition went from `if (!user)` to `if (!loading && !user)`.
+2. a new check `if (!user) return null;` was added after the loading state.
+
+why:
+1. `user` is `null` at the start, while the `/api/auth/me` request is still running. Without `!loading`, the effect saw `user === null` on the very first render and redirected to `/login` even for a logged-in user, before hydration could finish. Now we wait until `loading` is `false`, so we only redirect when we are SURE nobody is logged in.
+2. after loading finishes with no user, the redirect in `useEffect` happens a moment later (effects run after render). Without the extra check, the component would reach `return children` and briefly show the protected page (e.g. `/home`) to a logged-out visitor. Returning `null` renders nothing during that gap, so protected content never flashes.
+
+flow now:
+- loading -> show "Loading..."
+- loaded, no user -> render nothing + redirect to `/login`
+- loaded, user exists -> render the protected `children`
+
+

@@ -1,10 +1,12 @@
 'use client';
 import { createContext, useContext, useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
 
 let Auth = createContext();
 
 export let AuthProvider = ({ children }) => {
+  let router = useRouter();
   let [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   let hydrateUser = async () => {
@@ -13,6 +15,7 @@ export let AuthProvider = ({ children }) => {
       console.log(res);
 
       setUser(res.data.user);
+      router.push('/home');
     } catch (error) {
       setUser(null);
       if (error?.response?.status !== 401) {
@@ -28,7 +31,9 @@ export let AuthProvider = ({ children }) => {
   }, []);
 
   return (
-    <Auth.Provider value={{ user, setUser, loading }}>{children}</Auth.Provider>
+    <Auth.Provider value={{ user, setUser, loading, hydrateUser }}>
+      {children}
+    </Auth.Provider>
   );
 };
 
