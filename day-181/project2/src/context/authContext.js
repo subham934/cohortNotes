@@ -15,7 +15,7 @@ export let AuthProvider = ({ children }) => {
       console.log(res);
 
       setUser(res.data.user);
-      router.push('/home');
+      router.push('/layout/home');
     } catch (error) {
       setUser(null);
       if (error?.response?.status !== 401) {

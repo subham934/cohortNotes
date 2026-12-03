@@ -13,6 +13,8 @@ import {
 import { useState } from "react";
 import { api } from "@/lib/api";
 import { useRouter } from "next/navigation";
+import BrandLogo from "@/components/BrandLogo";
+import { ModeToggle } from "@/components/toggleTheme";
 const page = () => {
   let router = useRouter();
   const [formData, setFormData] = useState({});
@@ -35,11 +37,18 @@ const page = () => {
   };
 
   return (
-    <div className="flex min-h-[85vh] items-center justify-center bg-background px-4 py-10">
-      <Card className="w-full max-w-md shadow-lg">
+    <div className="flex min-h-screen flex-col bg-background">
+      <header className="w-full">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+          <BrandLogo href="/" />
+          <ModeToggle />
+        </div>
+      </header>
+      <main className="flex flex-1 items-center justify-center px-4 py-10">
+        <Card className="w-full max-w-md border-border/60 shadow-lg">
 
         <CardHeader className="space-y-2 text-center">
-          <CardTitle className="text-3xl font-bold">
+          <CardTitle className="font-heading text-3xl font-semibold tracking-tight">
             Create an Account
           </CardTitle>
           <CardDescription>
@@ -98,7 +107,7 @@ const page = () => {
 
           {/* Login Link */}
           <div className="mt-6 text-center text-sm text-muted-foreground">
-            Already have an account?
+            Already have an account?{' '}
             <Link
               href="/login"
               className="font-semibold text-primary hover:underline"
@@ -108,7 +117,8 @@ const page = () => {
           </div>
 
         </CardContent>
-      </Card>
+        </Card>
+      </main>
     </div>
   );
 };

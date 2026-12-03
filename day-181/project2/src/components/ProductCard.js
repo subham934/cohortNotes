@@ -7,7 +7,7 @@ const ProductCard = ({ product }) => {
     <Card className="w-full max-w-sm overflow-hidden transition-shadow hover:shadow-lg">
       {/* Product Image */}
       <div className="flex h-64 items-center justify-center bg-muted p-6">
-        <Link href={`/products/${product.id}`} className="block h-full w-full">
+        <Link href={`/layout/products/${product.id}`} className="block h-full w-full">
           <img
             src={product.image}
             alt={product.title}

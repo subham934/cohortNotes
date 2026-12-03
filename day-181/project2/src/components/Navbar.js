@@ -1,61 +1,70 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import React from 'react';
+import BrandLogo from './BrandLogo';
 import { ModeToggle } from './toggleTheme';
+import { useAuth } from '@/context/authContext';
 
 const navLinks = [
-  { href: '/home', label: 'Home' },
-  { href: '/products', label: 'Products' },
+  { href: '/layout/home', label: 'Home' },
+  { href: '/layout/products', label: 'Products' },
 ];
 
 const Navbar = () => {
+  const pathname = usePathname();
+  const { user } = useAuth();
+
+  const userInitial = (user?.name || user?.email || 'U').charAt(0).toUpperCase();
+
   return (
-    <nav className="sticky top-0 z-50 border-b border-gray-200 bg-white/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-lg font-bold text-white shadow-md">
-            N
-          </span>
-          <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-xl font-extrabold tracking-tight text-transparent">
-            Nexora
-          </span>
-        </Link>
+    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-lg supports-[backdrop-filter]:bg-background/65">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+        {/* Brand */}
+        <BrandLogo href="/layout/home" />
 
-        <div className="flex items-center gap-10">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="group relative text-base font-medium text-gray-600 transition-colors hover:text-gray-900"
-            >
-              {link.label}
-              <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-indigo-600 transition-all duration-300 group-hover:w-full" />
-            </Link>
-          ))}
-        </div>
-
-        <button
-          type="button"
-          className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-200 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-300"
+        {/* Navigation Links */}
+        <nav
+          aria-label="Primary"
+          className="flex items-center gap-1 rounded-full border border-border/60 bg-muted/50 p-1"
         >
-          Login
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-            className="h-4 w-4 transition-transform group-hover:translate-x-1"
-          >
-            <path
-              fillRule="evenodd"
-              d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
-              clipRule="evenodd"
-            />
-          </svg>
-        </button>
-        <div>
+          {navLinks.map((link) => {
+            const isActive =
+              pathname === link.href || pathname.startsWith(`${link.href}/`);
+
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`rounded-full px-4 py-1.5 text-[13px] font-medium tracking-wide transition-all ${
+                  isActive
+                    ? 'bg-background text-foreground shadow-xs'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Right Controls */}
+        <div className="flex items-center gap-3">
+          {user && (
+            <div className="hidden items-center gap-2 rounded-full border border-border/60 bg-muted/40 py-1 pr-3 pl-1.5 sm:flex">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
+                {userInitial}
+              </span>
+              <span className="max-w-[120px] truncate text-xs font-medium text-foreground">
+                {user.name || user.email}
+              </span>
+            </div>
+          )}
           <ModeToggle />
         </div>
       </div>
-    </nav>
+    </header>
   );
 };
 
