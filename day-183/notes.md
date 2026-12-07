@@ -67,4 +67,6 @@ so, I'll build resume builder using nextJS and TS. It should have a resume with 
 
 
 
+// Interface is a kind of blueprint for an object. It defines the structure and types of properties that an object should have. In TypeScript, interfaces are used to enforce type checking and ensure that objects adhere to a specific shape.
+
 
