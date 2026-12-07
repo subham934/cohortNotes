@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import UserModel from '@/models/User.model';
 import { generateToken } from '@/lib/jwt';
 
-async function POST(req: NextRequest) {
+export async function POST(req: NextRequest) {
   try {
     await connectDB();
     const body: RegisterBody = await req.json();
