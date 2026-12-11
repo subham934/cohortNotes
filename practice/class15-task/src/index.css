@@ -1,0 +1,233 @@
+/* --- BASE RESET --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  width: 100%;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- HOME PAGE --- */
+.home {
+  min-height: 100vh;
+  width: 100%;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(99, 102, 241, 0.09), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(15, 23, 42, 0.05), transparent 45%);
+}
+
+.home::before {
+  content: 'Curated Essentials, All in One Place';
+  order: 1;
+  max-width: 17ch;
+  margin-bottom: 0.9rem;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+}
+
+.home::after {
+  content: 'Browse our handpicked collection of everyday favorites, tech, and timeless pieces.';
+  order: 2;
+  max-width: 44ch;
+  margin-bottom: 2.1rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #64748b;
+}
+
+.home button {
+  order: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 2.1rem;
+  border: 1px solid #0f172a;
+  border-radius: 999px;
+  background-color: #0f172a;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.975rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow:
+    0 10px 24px -8px rgba(15, 23, 42, 0.35),
+    0 2px 6px rgba(15, 23, 42, 0.12);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.home button::after {
+  content: '→';
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home button:hover {
+  transform: translateY(-3px);
+  background-color: #1e293b;
+  box-shadow:
+    0 18px 32px -10px rgba(15, 23, 42, 0.42),
+    0 4px 10px rgba(15, 23, 42, 0.15);
+}
+
+.home button:hover::after {
+  transform: translateX(4px);
+}
+
+.home button:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.home button:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: 4px;
+}
+
+/* --- PRODUCT GRID CONTAINER --- */
+.allProducts {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 1.5rem;
+}
+
+.allProducts::before {
+  content: 'Featured Products';
+  grid-column: 1 / -1;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+  padding-bottom: 1rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* --- PRODUCT CARD --- */
+.product {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border-radius: 18px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 6px 16px rgba(15, 23, 42, 0.03);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease;
+}
+
+.product:hover {
+  transform: translateY(-6px);
+  border-color: #cbd5e1;
+  box-shadow:
+    0 18px 34px -10px rgba(15, 23, 42, 0.12),
+    0 6px 14px -4px rgba(15, 23, 42, 0.06);
+}
+
+.product:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: 3px;
+}
+
+/* --- PRODUCT IMAGE STAGE --- */
+.product img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  padding: 1.35rem;
+  margin-bottom: 1.1rem;
+  border-radius: 12px;
+  background-color: #f8fafc;
+  border: 1px solid #f1f5f9;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease;
+}
+
+.product:hover img {
+  transform: scale(1.04);
+  background-color: #f1f5f9;
+}
+
+/* --- PRODUCT TITLE --- */
+.product h2 {
+  font-size: 0.975rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #1e293b;
+  margin-bottom: 0.9rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s ease;
+}
+
+.product:hover h2 {
+  color: #0f172a;
+}
+
+/* --- CARD FOOTER CUE --- */
+.product::after {
+  content: 'View details →';
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #64748b;
+  transition: color 0.2s ease;
+}
+
+.product:hover::after {
+  color: #0f172a;
+}
+
+@media (max-width: 600px) {
+  .allProducts {
+    padding: 1.75rem 1rem 3rem;
+    gap: 1.1rem;
+  }
+
+  .allProducts::before {
+    font-size: 1.5rem;
+  }
+
+  .product img {
+    height: 190px;
+  }
+}
