@@ -1,12 +1,13 @@
-import React from 'react';
 import MainRoutes from './routes/MainRoutes';
 import Navbar from './components/Navbar';
 
 const App = () => {
   return (
-    <div className="w-screen h-screen text-white font-thin bg-gray-800 py-10 px-[10%]">
-      <Navbar/>
-      <MainRoutes />
+    <div className="min-h-screen w-full bg-gray-900 font-normal text-gray-100 antialiased">
+      <Navbar />
+      <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <MainRoutes />
+      </main>
     </div>
   );
 };
