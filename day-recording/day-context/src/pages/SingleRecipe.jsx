@@ -54,9 +54,9 @@ const SingleRecipe = () => {
         ← Back to Recipes
       </Link>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         {/* Left: Recipe Preview */}
-        <div className="space-y-6 rounded-2xl border border-gray-800 bg-gray-950/75 p-6 shadow-xl lg:col-span-6">
+        <div className="space-y-6 rounded-2xl border border-gray-800 bg-gray-950/75 p-6 shadow-xl lg:sticky lg:top-24 lg:col-span-6">
           <div className="relative overflow-hidden rounded-xl bg-gray-900">
             {recipe.image ? (
               <img
@@ -91,28 +91,6 @@ const SingleRecipe = () => {
               </p>
             )}
           </div>
-
-          {recipe.ingredients && (
-            <div className="rounded-xl border border-gray-800 bg-gray-900/70 p-4">
-              <h2 className="mb-2 text-xs font-semibold tracking-wider text-red-400 uppercase">
-                Ingredients
-              </h2>
-              <p className="text-sm leading-relaxed text-gray-300">
-                {recipe.ingredients}
-              </p>
-            </div>
-          )}
-
-          {recipe.instructions && (
-            <div className="rounded-xl border border-gray-800 bg-gray-900/70 p-4">
-              <h2 className="mb-2 text-xs font-semibold tracking-wider text-gray-400 uppercase">
-                Instructions
-              </h2>
-              <p className="text-sm leading-relaxed text-gray-300">
-                {recipe.instructions}
-              </p>
-            </div>
-          )}
         </div>
 
         {/* Right: Edit Form */}
