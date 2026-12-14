@@ -1,0 +1,23 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  background: #353232;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+}
+
+
+button {
+  margin-top: 10px;
+  margin-left: 10px;
+  padding: 10px 20px;
+  font-size: 20px;
+  cursor: pointer;
+}
