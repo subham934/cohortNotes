@@ -13,7 +13,9 @@ const labelClass =
 const SingleRecipe = () => {
   const params = useParams();
   const { data, setData } = useContext(recipecontext);
-
+  const [favorite, setFavorite] = useState(
+    () => JSON.parse(localStorage.getItem('fav')) || []
+  );
   const recipe = data.find((recipe) => params.id == recipe.id);
 
   const navigate = useNavigate();
@@ -39,18 +41,21 @@ const SingleRecipe = () => {
     navigate('/recipes');
   };
 
-  const DeleteHandler = () => {
-    const filterdata = data.filter((item) => item.id != params.id);
-    setData(filterdata);
-    localStorage.setItem('recipes', JSON.stringify(filterdata));
-    toast.success('Recipe deleted successfully');
-    navigate('/recipes');
-  };
+const DeleteHandler = () => {
+  const filterdata = data.filter((item) => item.id != params.id);
+  setData(filterdata);
+  localStorage.setItem('recipes', JSON.stringify(filterdata));
 
+  // Also remove it from favorites in localStorage
+  const filterFav = favorite.filter((f) => f.id != params.id);
+  setFavorite(filterFav);
+  localStorage.setItem('fav', JSON.stringify(filterFav));
+
+  toast.success('Recipe deleted successfully');
+  navigate('/recipes');
+};
  
-  const [favorite, setFavorite] = useState(
-    () => JSON.parse(localStorage.getItem('fav')) || []
-  );
+
 
   const FavHandler = () => {
     const updatedFav = [...favorite, recipe];
