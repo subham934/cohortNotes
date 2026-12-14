@@ -4,6 +4,7 @@ const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/recipes', label: 'Recipes' },
+  { to: '/fav', label: 'Favorites' },
 ];
 
 const Navbar = () => {

@@ -1,4 +1,4 @@
-import { useContext } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { recipecontext } from '../context/RecipeContext';
 import { useForm } from 'react-hook-form';
@@ -29,11 +29,12 @@ const SingleRecipe = () => {
     },
   });
 
-  const SubmitHandler = (updatedRecipe) => {
+  const UpdateHandler = (updatedRecipe) => {
     const recipeIndex = data.findIndex((item) => item.id == params.id);
     const copyData = [...data];
     copyData[recipeIndex] = { ...copyData[recipeIndex], ...updatedRecipe };
     setData(copyData);
+    localStorage.setItem('recipes', JSON.stringify(copyData));
     toast.success('Recipe updated successfully');
     navigate('/recipes');
   };
@@ -41,9 +42,36 @@ const SingleRecipe = () => {
   const DeleteHandler = () => {
     const filterdata = data.filter((item) => item.id != params.id);
     setData(filterdata);
+    localStorage.setItem('recipes', JSON.stringify(filterdata));
     toast.success('Recipe deleted successfully');
     navigate('/recipes');
   };
+
+ 
+  const [favorite, setFavorite] = useState(
+    () => JSON.parse(localStorage.getItem('fav')) || []
+  );
+
+  const FavHandler = () => {
+    const updatedFav = [...favorite, recipe];
+    setFavorite(updatedFav);
+    localStorage.setItem('fav', JSON.stringify(updatedFav));
+    toast.success('Recipe added to favorites');
+  };
+
+  const UnFavHandler = () => {
+    const filterFav = favorite.filter((f) => f.id != recipe?.id);
+    setFavorite(filterFav);
+    localStorage.setItem('fav', JSON.stringify(filterFav));
+    toast.success('Recipe removed from favorites');
+  };
+
+  useEffect(() => {
+    console.log('recipe mounted'); // runs when component created or refreshed
+
+    return () => console.log('RECIPE UNMOUNTED'); // runs when component destroyed
+  }, [favorite]);
+
 
   return recipe ? (
     <div className="space-y-6">
@@ -77,14 +105,25 @@ const SingleRecipe = () => {
           </div>
 
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-start justify-between gap-3">
               <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 {recipe.title}
               </h1>
+              {favorite.find((f) => f.id == recipe?.id) ? (
+                <i
+                  onClick={UnFavHandler}
+                  title="Remove from favorites"
+                  className="ri-heart-fill shrink-0 cursor-pointer text-3xl text-red-500 transition hover:scale-110"
+                ></i>
+              ) : (
+                <i
+                  onClick={FavHandler}
+                  title="Add to favorites"
+                  className="ri-heart-line shrink-0 cursor-pointer text-3xl text-red-500 transition hover:scale-110"
+                ></i>
+              )}
             </div>
-            <p className="text-sm font-medium text-red-400">
-              By {recipe.chef}
-            </p>
+            <p className="text-sm font-medium text-red-400">By {recipe.chef}</p>
             {recipe.description && (
               <p className="text-sm leading-relaxed text-gray-300">
                 {recipe.description}
@@ -104,7 +143,7 @@ const SingleRecipe = () => {
             </h2>
           </div>
 
-          <form onSubmit={handleSubmit(SubmitHandler)} className="space-y-4">
+          <form onSubmit={handleSubmit(UpdateHandler)} className="space-y-4">
             <div>
               <label className={labelClass}>Image URL</label>
               <input
