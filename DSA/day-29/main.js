@@ -2,33 +2,33 @@
 // Matrix diagonal Sum (This was solved by me)
 // =====================================
 
-// let arr = new Array(3);
-// let num = 0;
-// let sum = 0;
-// for (let i = 0; i < arr.length; i++) {
-//   arr[i] = new Array(3);
-// }
+let arr = new Array(3);
+let num = 0;
+let sum = 0;
+for (let i = 0; i < arr.length; i++) {
+  arr[i] = new Array(3);
+}
 
-// for (let i = 0; i < arr.length; i++) {
-//   for (let j = 0; j < arr[i].length; j++) {
-//     num = num + 1;
-//     arr[i][j] = num;
-//   }
-// }
+for (let i = 0; i < arr.length; i++) {
+  for (let j = 0; j < arr[i].length; j++) {
+    num = num + 1;
+    arr[i][j] = num;
+  }
+}
 
-// for (let i = 0; i < arr.length; i++) {
-//   for (let j = 0; j < arr[i].length; j++) {
-//     if (i == j) {
-//       sum += arr[i][j];
-//     } else if (Math.abs(j - i) === 2) {
-//       sum += arr[i][j];
-//     }
-//   }
-// }
+for (let i = 0; i < arr.length; i++) {
+  for (let j = 0; j < arr[i].length; j++) {
+    if (i == j) {
+      sum += arr[i][j];
+    } else if (Math.abs(j - i) === 2) {
+      sum += arr[i][j];
+    }
+  }
+}
 
-// console.log(sum);
+console.log(sum);
 
-// console.log(arr);
+console.log(arr);
 
 // =====================================
 // Matrix diagonal Sum
@@ -47,7 +47,7 @@
 // }
 
 // =====================================
-// transpose Matrix (for n*n array)
+// transpose Matrix
 // =====================================
 
 // var transpose = function(matrix) {
@@ -156,63 +156,61 @@
 //   ]),
 // );
 
-
 // =====================================
 // Spiral Matrix
 // =====================================
 
-//  var spiralOrder = function(matrix) {
-//   let row = matrix.length;
-//   let col = matrix[0].length;
-//   let arr = [];
+ var spiralOrder = function(matrix) {
+  let row = matrix.length;
+  let col = matrix[0].length;
+  let arr = [];
+  
+  let top = 0;
+  let bottom = row - 1;
+  let left = 0;
+  let right = col - 1;
 
-//   let top = 0;
-//   let bottom = row - 1;
-//   let left = 0;
-//   let right = col - 1;
+  while (top <= bottom && left <= right) {
 
-//   while (top <= bottom && left <= right) {
+    // ➡️ left → right
+    for (let j = left; j <= right; j++) {
+      arr.push(matrix[top][j]);
+    }
+    top++;
 
-//     // ➡️ left → right
-//     for (let j = left; j <= right; j++) {
-//       arr.push(matrix[top][j]);
-//     }
-//     top++;
+    // ⬇️ top → bottom
+    for (let i = top; i <= bottom; i++) {
+      arr.push(matrix[i][right]);
+    }
+    right--;
 
-//     // ⬇️ top → bottom
-//     for (let i = top; i <= bottom; i++) {
-//       arr.push(matrix[i][right]);
-//     }
-//     right--;
+    // ⬅️ right → left
+    if (top <= bottom) {
+      for (let j = right; j >= left; j--) {
+        arr.push(matrix[bottom][j]);
+      }
+      bottom--;
+    }
 
-//     // ⬅️ right → left
-//     if (top <= bottom) {
-//       for (let j = right; j >= left; j--) {
-//         arr.push(matrix[bottom][j]);
-//       }
-//       bottom--;
-//     }
+    // ⬆️ bottom → top
+    if (left <= right) {
+      for (let i = bottom; i >= top; i--) {
+        arr.push(matrix[i][left]);
+      }
+      left++;
+    }
+  }
 
-//     // ⬆️ bottom → top
-//     if (left <= right) {
-//       for (let i = bottom; i >= top; i--) {
-//         arr.push(matrix[i][left]);
-//       }
-//       left++;
-//     }
-//   }
+  return arr;
+};
 
-//   return arr;
-// };
-
-// console.log(
-//   spiralOrder([
-//     [1, 2, 3],
-//     [4, 5, 6],
-//     [7, 8, 9],
-//   ]),
-// );
+console.log(
+  spiralOrder([
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+  ]),
+);
 
 // =====================================
-//  73. Set Matrix Zeroes
 // =====================================
