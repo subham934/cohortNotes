@@ -71,9 +71,12 @@ const Create = () => {
           className="block w-125 border-b outline-0 p-2 bg-zinc-800"
           {...register('categories')}
         >
-          <option value="cat-1">Starters </option>
-          <option value="cat-2">Main Courses</option>
-          <option value="cat-3">Desserts</option>
+          <option value="breakfast">Breakfast</option>
+          <option value="lunch">Lunch</option>
+          <option value="dinner">Dinner</option>
+          <option value="dessert">Dessert</option>
+          <option value="snacks">Snacks</option>
+          <option value="beverages">Beverages</option>
         </select>
         <button
           type="submit"

@@ -5,11 +5,11 @@ import RecipeCard from '../components/RecipeCard';
 const Recipes = () => {
   const { data } = useContext(RecipeDataContext);
   return (
-    <div className="w-7xl mx-auto ">
+    <div className="    max-w-7xl mx-auto px-4">
       {data.length > 0 ? (
-        <div className="flex flex-wrap">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6 mt-7 mb-3 items-stretch">
           {data.map((recipe) => (
-            <RecipeCard key={recipe.id} recipe={recipe} />
+            <RecipeCard key={recipe.title} recipe={recipe} />
           ))}
         </div>
       ) : (

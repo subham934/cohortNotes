@@ -1,18 +1,17 @@
 import React, { useContext } from 'react';
-import { toast } from 'react-toastify';
+import { useNavigate, useParams } from 'react-router';
 import { RecipeDataContext } from '../context/RecipeContext';
-import { useParams, useNavigate, Link } from 'react-router';
 import { useForm } from 'react-hook-form';
-
+import { toast } from 'react-toastify';
 const SingleRecipe = () => {
-  const { data, setData } = useContext(RecipeDataContext);
   const params = useParams();
-  const navigate = useNavigate();
-  const recipe = data.find((r) => r.id == params.id);
+  const { data, setData } = useContext(RecipeDataContext);
+
+  const recipe = data.find((recipe) => params.id == recipe.id);
   const { register, handleSubmit } = useForm({
     defaultValues: {
-      title: recipe?.title,
       image: recipe?.image,
+      title: recipe?.title,
       chef: recipe?.chef,
       description: recipe?.description,
       ingredients: recipe?.ingredients,
@@ -21,186 +20,173 @@ const SingleRecipe = () => {
     },
   });
 
-  const labelClass =
-    'mb-1.5 block text-xs font-semibold tracking-wide text-gray-400 uppercase';
-  const fieldClass =
-    'w-full rounded-lg border border-gray-800 bg-gray-900 px-3.5 py-2.5 text-sm text-white outline-none placeholder:text-gray-500 focus:border-emerald-500';
-
-  const UpdateHandler = (recipe) => {
-    const index = data.findIndex((r) => r.id == params.id);
+  const navigate = useNavigate();
+  const SubmitHandler = (recipe) => {
+    const index = data.findIndex((recipe) => params.id == recipe.id);
     const copyData = [...data];
     copyData[index] = { ...copyData[index], ...recipe };
     setData(copyData);
-    toast.success('Recipe updated successfully!');
+    toast.success('Recipe updated successfully');
     navigate('/recipes');
   };
 
-  const deleteHandler = () => {
-    const conf = confirm('Are you sure you want to delete this item?');
-    if (conf) {
-      const filterdata = data.filter((item) => item.id != params.id);
-      setData(filterdata);
-      navigate('/recipes');
-      toast.success('Recipe deleted!!');
-    } else {
-      alert('element not deleted');
-      toast.error('Recipe not deleted!!');
-    }
+  const DeleteHandler = () => {
+    const confirmDelete = window.confirm(
+      'Are you sure you want to delete this recipe?'
+    );
+    if (!confirmDelete) return;
+    const index = data.findIndex((recipe) => params.id == recipe.id);
+    const copyData = [...data];
+    copyData.splice(index, 1);
+    setData(copyData);
+    toast.success('Recipe deleted successfully');
+    navigate('/recipes');
   };
 
   return recipe ? (
-    <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-      {/* Left: Recipe Preview */}
-      <div className="space-y-6 rounded-2xl border border-gray-800 bg-gray-950/75 p-6 shadow-xl lg:sticky lg:top-24 lg:col-span-6">
-        <div className="relative overflow-hidden rounded-xl bg-gray-900">
-          {recipe.image ? (
+    <div className="min-h-screen w-full bg-zinc-900 px-6 py-10 md:px-12 lg:px-20">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 md:flex-row md:items-start">
+        {/* Preview */}
+        <div className="w-full md:w-1/2">
+          <div className="overflow-hidden rounded-3xl border border-zinc-700 bg-zinc-800 shadow-2xl md:sticky md:top-10">
             <img
-              className="h-72 w-full object-cover sm:h-88"
               src={recipe.image}
               alt={recipe.title}
+              className="h-80 w-full object-cover md:h-96"
             />
-          ) : (
-            <div className="flex h-72 w-full items-center justify-center text-sm text-gray-500">
-              No image available
+            <div className="p-6">
+              <h1 className="text-3xl leading-tight font-black text-white md:text-5xl">
+                {recipe.title}
+              </h1>
+              <p className="mt-2 text-sm font-medium tracking-wide text-rose-400 uppercase">
+                by {recipe.chef}
+              </p>
             </div>
-          )}
-          {recipe.categories && (
-            <span className="absolute top-3 left-3 rounded-full bg-red-500/90 px-3.5 py-1 text-xs font-semibold tracking-wide text-white capitalize shadow-sm">
-              {recipe.categories}
-            </span>
-          )}
-        </div>
-
-        <div className="space-y-3">
-          <div className="flex items-start justify-between gap-3">
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              {recipe.title}
-            </h1>
           </div>
-          <p className="text-sm font-medium text-red-400">By {recipe.chef}</p>
-          {recipe.description && (
-            <p className="text-sm leading-relaxed text-gray-300">
-              {recipe.description}
-            </p>
-          )}
-        </div>
-      </div>
-      {/* Right: Edit Form */}
-      <div className="rounded-2xl border border-gray-800 bg-gray-950/75 p-6 shadow-xl lg:col-span-6">
-        <div className="mb-6 border-b border-gray-800 pb-4">
-          <p className="text-xs font-semibold tracking-wider text-emerald-400 uppercase">
-            Manage
-          </p>
-          <h2 className="mt-1 text-2xl font-bold tracking-tight text-white">
-            Edit Recipe
-          </h2>
         </div>
 
-        <form onSubmit={handleSubmit(UpdateHandler)} className="space-y-4">
-          <div>
-            <label className={labelClass}>Image URL</label>
-            <input
-              className={fieldClass}
-              {...register('image')}
-              type="url"
-              placeholder="Enter Image URL"
-            />
-          </div>
+        {/* Edit form */}
+        <div className="w-full md:w-1/2">
+          <form
+            onSubmit={handleSubmit(SubmitHandler)}
+            className="flex w-full flex-col gap-5 rounded-3xl border-2 border-rose-400 bg-zinc-800/60 px-8 py-8 shadow-xl backdrop-blur-sm"
+          >
+            <h2 className="text-center text-2xl font-bold text-white">
+              Edit Recipe
+            </h2>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label className={labelClass}>Recipe Title</label>
+            <div className="flex flex-col gap-1">
+              <label className="text-xs font-semibold tracking-wide text-zinc-400 uppercase">
+                Image URL
+              </label>
               <input
-                className={fieldClass}
+                type="url"
+                placeholder="Enter Image URL"
+                className="w-full rounded-lg border border-zinc-600 bg-zinc-900 p-3 text-white outline-none transition-colors focus:border-rose-400"
+                {...register('image')}
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label className="text-xs font-semibold tracking-wide text-zinc-400 uppercase">
+                Recipe Title
+              </label>
+              <input
+                className="w-full rounded-lg border border-zinc-600 bg-zinc-900 p-3 text-white outline-none transition-colors focus:border-rose-400"
                 {...register('title')}
                 type="text"
                 placeholder="Recipe Title"
               />
             </div>
 
-            <div>
-              <label className={labelClass}>Chef&apos;s Name</label>
+            <div className="flex flex-col gap-1">
+              <label className="text-xs font-semibold tracking-wide text-zinc-400 uppercase">
+                Chef's Name
+              </label>
               <input
-                className={fieldClass}
+                className="w-full rounded-lg border border-zinc-600 bg-zinc-900 p-3 text-white outline-none transition-colors focus:border-rose-400"
                 {...register('chef')}
                 type="text"
                 placeholder="Chef's Name"
               />
             </div>
-          </div>
 
-          <div>
-            <label className={labelClass}>Category</label>
-            <select className={fieldClass} {...register('categories')}>
-              <option value="breakfast">Breakfast</option>
-              <option value="lunch">Lunch</option>
-              <option value="supper">Supper</option>
-              <option value="dinner">Dinner</option>
-              <option value="dessert">Dessert</option>
-              <option value="snacks">Snacks</option>
-              <option value="beverages">Beverages</option>
-            </select>
-          </div>
+            <div className="flex flex-col gap-1">
+              <label className="text-xs font-semibold tracking-wide text-zinc-400 uppercase">
+                Description
+              </label>
+              <textarea
+                className="w-full resize-none rounded-lg border border-zinc-600 bg-zinc-900 p-3 text-white outline-none transition-colors focus:border-rose-400"
+                rows={3}
+                {...register('description')}
+                placeholder="Recipe Description..."
+              ></textarea>
+            </div>
 
-          <div>
-            <label className={labelClass}>Description</label>
-            <textarea
-              rows={3}
-              className={fieldClass}
-              {...register('description')}
-              placeholder="Recipe description"
-            />
-          </div>
+            <div className="flex flex-col gap-1">
+              <label className="text-xs font-semibold tracking-wide text-zinc-400 uppercase">
+                Ingredients
+              </label>
+              <textarea
+                className="w-full resize-none rounded-lg border border-zinc-600 bg-zinc-900 p-3 text-white outline-none transition-colors focus:border-rose-400"
+                rows={3}
+                {...register('ingredients')}
+                placeholder="Write ingredients separated by commas..."
+              ></textarea>
+            </div>
 
-          <div>
-            <label className={labelClass}>Ingredients</label>
-            <textarea
-              rows={3}
-              className={fieldClass}
-              {...register('ingredients')}
-              placeholder="Write ingredients"
-            />
-          </div>
+            <div className="flex flex-col gap-1">
+              <label className="text-xs font-semibold tracking-wide text-zinc-400 uppercase">
+                Instructions
+              </label>
+              <textarea
+                className="w-full resize-none rounded-lg border border-zinc-600 bg-zinc-900 p-3 text-white outline-none transition-colors focus:border-rose-400"
+                rows={3}
+                {...register('instructions')}
+                placeholder="Write cooking instructions..."
+              ></textarea>
+            </div>
 
-          <div>
-            <label className={labelClass}>Instructions</label>
-            <textarea
-              rows={4}
-              className={fieldClass}
-              {...register('instructions')}
-              placeholder="Recipe instructions"
-            />
-          </div>
+            <div className="flex flex-col gap-1">
+              <label className="text-xs font-semibold tracking-wide text-zinc-400 uppercase">
+                Category
+              </label>
+              <select
+                className="w-full rounded-lg border border-zinc-600 bg-zinc-900 p-3 text-white outline-none transition-colors focus:border-rose-400"
+                {...register('categories')}
+              >
+                <option value="breakfast">Breakfast</option>
+                <option value="lunch">Lunch</option>
+                <option value="dinner">Dinner</option>
+                <option value="dessert">Dessert</option>
+                <option value="snacks">Snacks</option>
+                <option value="beverages">Beverages</option>
+              </select>
+            </div>
 
-          <div className="flex flex-wrap gap-3 pt-3">
-            <button
-              type="submit"
-              className="flex-1 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-500"
-            >
-              Update Recipe
-            </button>
-
-            <button
-              type="button"
-              onClick={deleteHandler}
-              className="flex-1 rounded-xl border border-red-500/40 bg-red-500/15 px-5 py-3 text-sm font-semibold text-red-400 transition hover:bg-red-500 hover:text-white"
-            >
-              Delete Recipe
-            </button>
-          </div>
-        </form>
+            <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+              <button
+                type="submit"
+                className="flex-1 cursor-pointer rounded-2xl bg-green-500 px-4 py-3 font-semibold text-white shadow-lg transition-all duration-200 ease-in-out hover:bg-green-600 active:scale-95 active:bg-amber-700"
+              >
+                Update Recipe
+              </button>
+              <button
+                type="button"
+                className="flex-1 cursor-pointer rounded-2xl bg-rose-500 px-4 py-3 font-semibold text-white shadow-lg transition-all duration-200 ease-in-out hover:bg-rose-600 active:scale-95 active:bg-amber-700"
+                onClick={DeleteHandler}
+              >
+                Delete Recipe
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   ) : (
-    <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-center">
-      <p className="text-lg font-semibold text-gray-300">Recipe not found</p>
-      <Link
-        to="/create-recipe"
-        className="rounded-full bg-gray-800 px-5 py-2 text-sm font-medium text-white transition hover:bg-gray-700"
-      >
-        Create Recipes
-      </Link>
-    </div>
+    <p className="flex h-screen w-full items-center justify-center text-xl font-semibold text-zinc-400">
+      Loading...
+    </p>
   );
 };
 
