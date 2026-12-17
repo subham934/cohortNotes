@@ -53,7 +53,26 @@ const App = () => {
     },
   ]);
 
- 
+  const like = (id) => {
+    setPostData((prev) => {
+      return prev.map((item) => {
+        return item.id === id
+          ? { ...item, likeCount: item.likeCount + 1 }
+          : item;
+      });
+    });
+  };
+
+  const dislike = (id) => {
+    setPostData((prev) => {
+      return prev.map((item) => {
+        return item.id === id
+          ? { ...item, likeCount: item.likeCount > 0 ? item.likeCount - 1 : 0 }
+          : item;
+      });
+    });
+  };
+
   return (
     <>
       <div className="bg-gray-600 w-full h-screen flex flex-col items-center gap-5">
@@ -74,7 +93,7 @@ const App = () => {
             -1
           </button>
         </div>
-        <Card postData={postData} />
+        <Card postData={postData} like={like} dislike={dislike} />
       </div>
     </>
   );

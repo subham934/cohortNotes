@@ -1,5 +1,4 @@
 import React from 'react';
-import { useState } from 'react';
 
 const avatars = [
   "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&fit=crop&q=80",
@@ -7,31 +6,37 @@ const avatars = [
   "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&fit=crop&q=80",
 ];
 
-
-const Card = ({ postData, like, count, dislike }) => {
-
+const Card = ({ postData, like, dislike }) => {
   return (
-    <div className="w-full h-screen flex items-center justify-center gap-5">
-      {postData.map((item) => (
+    <div className="w-full flex flex-wrap items-center justify-center gap-5 p-5">
+      {postData.map((item, index) => (
         <div
           key={item.id}
-          className="card px-5 flex flex-col justify-center items-center w-90 h-60 bg-zinc-200 rounded-md border-solid border-blue-500 border-[5px] "
+          className="card p-5 flex flex-col justify-center items-center gap-3 w-80 bg-zinc-200 rounded-md border-solid border-blue-500 border-[5px]"
         >
           <img
-            className="w-20 h-20 rounded-full "
-            src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=1160&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-            alt=""
+            className="w-20 h-20 rounded-full object-cover"
+            src={avatars[index % avatars.length]}
+            alt={item.name}
           />
-          <h1>{item.name}</h1>
-          <p className="text-center">{item.desc}</p>
-          <p className="flex justify-center items-center">
-            likeCount : {count}
+          <h1 className="font-bold text-lg">{item.name}</h1>
+          <p className="text-center text-sm">{item.desc}</p>
+          <p className="flex justify-center items-center font-medium">
+            likeCount : {item.likeCount}
           </p>
           <div className="w-full flex justify-center items-center gap-2">
-            <button onClick={like} className="px-8 py-3 bg-blue-500 rounded-md">
+            <button
+              onClick={() => like(item.id)}
+              className="px-6 py-2 bg-blue-500 text-white rounded-md active:scale-95"
+            >
               Like
             </button>
-            <button onClick={dislike} className="px-8 py-3 bg-red-500 rounded-md">Dislike</button>
+            <button
+              onClick={() => dislike(item.id)}
+              className="px-6 py-2 bg-red-500 text-white rounded-md active:scale-95"
+            >
+              Dislike
+            </button>
           </div>
         </div>
       ))}
