@@ -1,8 +1,14 @@
 import React from 'react';
 import { useState } from 'react';
 
+const avatars = [
+  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&fit=crop&q=80",
+  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&fit=crop&q=80",
+  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&fit=crop&q=80",
+];
+
+
 const Card = ({ postData, like, count, dislike }) => {
-  console.log(postData);
 
   return (
     <div className="w-full h-screen flex items-center justify-center gap-5">

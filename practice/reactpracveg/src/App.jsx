@@ -32,7 +32,6 @@ import Card from './components/Card';
 const App = () => {
   // let a = 10;
   const [value, setValue] = useState(0);
-  const [count, setCount] = useState(0);
   const [postData, setPostData] = useState([
     {
       id: 1,
@@ -54,15 +53,7 @@ const App = () => {
     },
   ]);
 
-  const like = ()=>{
-    setCount(count + 1);
-  }
-
-  const dislike = ()=>{
-    if(count > 0){
-      setCount(count - 1)
-    }
-  }
+ 
   return (
     <>
       <div className="bg-gray-600 w-full h-screen flex flex-col items-center gap-5">
@@ -83,7 +74,7 @@ const App = () => {
             -1
           </button>
         </div>
-        <Card postData={postData} like={like} count={count} dislike={dislike} />
+        <Card postData={postData} />
       </div>
     </>
   );
