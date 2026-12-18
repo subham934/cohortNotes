@@ -4,14 +4,33 @@ import Card from './components/Card';
 const App = () => {
   const [title, setTitle] = useState('');
   const [desc, setDesc] = useState('');
+  const [editIndex, setEditIndex] = useState(null);
   const [postData, setPostData] = useState(
     JSON.parse(localStorage.getItem('FormData')) || []
   );
 
+  // const SubmitHandler = (e) => {
+  //   e.preventDefault();
+
+  //     const copyArr = [...postData];
+  //     copyArr.push({ title, desc });
+  //     setPostData(copyArr);
+  //     setTitle('');
+  //     setDesc('');
+  // };
+
   const SubmitHandler = (e) => {
     e.preventDefault();
+
     const copyArr = [...postData];
-    copyArr.push({ title, desc });
+
+    if (editIndex !== null) {
+      copyArr[editIndex] = { title, desc };
+      setEditIndex(null);
+    } else {
+      copyArr.push({ title, desc });
+    }
+
     setPostData(copyArr);
     setTitle('');
     setDesc('');
@@ -25,14 +44,14 @@ const App = () => {
     setPostData(postData.filter((_, i) => i !== index));
   };
 
-  const editData = (index) => {
-    const copyArr = [...postData];
-    const item = copyArr[index];
-    setTitle(item.title);
-    setDesc(item.desc);
-    copyArr.splice(index, 1);
-    setPostData(copyArr);
-  };
+  // const editData = (index) => {
+  //   const copyArr = [...postData];
+  //   const item = copyArr[index];
+  //   setTitle(item.title);
+  //   setDesc(item.desc);
+  //   copyArr.splice(index, 1);
+  //   setPostData(copyArr);
+  // };
 
   /**
    * Example of using filter to remove an item from an array
@@ -73,14 +92,21 @@ const App = () => {
             type="submit"
             className="px-7 self-center text-center py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium cursor-pointer active:scale-95 transition-all shadow-lg shadow-indigo-600/20"
           >
-            Create Post
+            {/* Create Post */}
+            {editIndex !== null ? 'Update Post' : 'Create Post'}
           </button>
         </form>
       </div>
 
       {/* Right Half: Cards stacked top to bottom */}
       <div className="w-full md:w-1/2 md:h-screen overflow-y-auto p-8">
-        <Card postData={postData} deleteData={deleteData} editData={editData} />
+        <Card
+          postData={postData}
+          deleteData={deleteData}
+          setEditIndex={setEditIndex}
+          setTitle={setTitle}
+          setDesc={setDesc}
+        />
       </div>
     </div>
   );

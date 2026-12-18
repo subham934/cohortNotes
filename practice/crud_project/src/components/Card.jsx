@@ -2,7 +2,7 @@
 import React from 'react';
 import { X, Pencil  } from 'lucide-react';
 
-const Card = ({ postData, deleteData, editData }) => {
+const Card = ({ postData, deleteData, setEditIndex, setTitle, setDesc }) => {
   return (
     <div className="w-full flex flex-col gap-4">
       {postData.map((post, index) => (
@@ -12,11 +12,11 @@ const Card = ({ postData, deleteData, editData }) => {
         >
           {/* Left Side: Post Data */}
           <div className="flex flex-col gap-2 min-w-0">
-            <h1 className="text-lg font-semibold text-zinc-100 break-words">
+            <h1 className="text-lg font-semibold text-zinc-100 wrap-break-words">
               {post.title}
             </h1>
 
-            <p className="text-sm text-zinc-400 break-words">
+            <p className="text-sm text-zinc-400 wrap-break-word">
               {post.desc}
             </p>
           </div>
@@ -27,7 +27,7 @@ const Card = ({ postData, deleteData, editData }) => {
 <button
             type="button"
             onClick={() => deleteData(index)}
-            className="shrink-0 text-zinc-500 hover:text-red-500 transition-colors cursor-pointer"
+            className="shrink-0 text-red-500 active:scale-95 transition-colors cursor-pointer"
             aria-label="Delete post"
             >
             <X size={22} />
@@ -35,8 +35,13 @@ const Card = ({ postData, deleteData, editData }) => {
 
           <button
             type="button"
-            onClick={() => editData(index)}
-            className="shrink-0 text-zinc-500 hover:text-blue-500 transition-colors cursor-pointer"
+            // onClick={() => editData(index)}
+            o  onClick={() => {
+    setTitle(post.title);
+    setDesc(post.desc);
+    setEditIndex(index);
+  }}
+            className="shrink-0 text-blue-500 active:scale-95 transition-colors cursor-pointer"
             aria-label="Edit post"
             >
             <Pencil size={22} />
