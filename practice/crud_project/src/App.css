@@ -1,0 +1,20 @@
+#root { min-height: 100vh; }
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 2rem; padding: clamp(1.25rem, 5vw, 4rem) 1rem; background: radial-gradient(ellipse at top, #272044 0%, #09090b 48rem); }
+.post-form { width: min(100%, 34rem); padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid #3f3f46; border-radius: 1.25rem; background: rgb(24 24 27 / 92%); box-shadow: 0 24px 70px rgb(0 0 0 / 35%); }
+.post-form h1 { margin: 0 0 .35rem; font-size: 1.5rem; }
+.post-form > p { margin: 0 0 1.5rem; color: #a1a1aa; }
+.post-form-fields { display: grid; gap: .9rem; }
+.post-form input { width: 100%; min-height: 2.9rem; padding: .75rem .9rem; color: #fafafa; border: 1px solid #3f3f46; border-radius: .7rem; background: #09090b; outline: none; }
+.post-form input::placeholder { color: #71717a; }
+.post-form input:focus { border-color: #818cf8; box-shadow: 0 0 0 3px rgb(99 102 241 / 20%); }
+.post-form button { min-height: 2.9rem; margin-top: .25rem; color: white; font-weight: 600; border: 0; border-radius: .7rem; background: #4f46e5; cursor: pointer; transition: background .2s, transform .2s; }
+.post-form button:hover { background: #6366f1; }
+.post-form button:active { transform: scale(.98); }
+.posts { width: min(100%, 58rem); }
+.posts h2 { margin: 0 0 1rem; font-size: 1.2rem; }
+.post-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.post-card { min-width: 0; padding: 1.25rem; border: 1px solid #3f3f46; border-radius: 1rem; background: rgb(24 24 27 / 90%); overflow-wrap: anywhere; }
+.post-card h3 { margin: 0 0 .55rem; color: #c7d2fe; font-size: 1rem; }
+.post-card p { margin: 0; color: #d4d4d8; line-height: 1.6; white-space: pre-wrap; }
+.empty-state { color: #a1a1aa; }
+@media (min-width: 900px) { .app-shell { padding-top: 5rem; } }
