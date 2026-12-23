@@ -75,7 +75,7 @@ const About = () => {
       {/* HERO: Editorial Opening */}
       <section className="max-w-7xl mx-auto px-6 md:px-10 pt-14 pb-20 lg:pt-20 lg:pb-28">
         <div className="flex items-center gap-3 mb-6">
-          <span className="h-[1px] w-10 bg-yellow-700" />
+          <span className="h-px w-10 bg-yellow-700" />
           <span className="text-xs font-semibold uppercase tracking-[0.22em] text-yellow-800">
             About Hologram
           </span>
@@ -157,7 +157,7 @@ const About = () => {
                 className="w-full h-56 sm:h-64 rounded-2xl transition-colors duration-500 relative overflow-hidden flex items-end p-6 shadow-inner"
                 style={{ backgroundColor: activePillar.hex }}
               >
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/20 via-transparent to-white/20" />
+                <div className="pointer-events-none absolute inset-0 bg-linear-to-tr from-black/20 via-transparent to-white/20" />
                 <span className="relative z-10 text-xs uppercase tracking-[0.2em] text-white font-semibold">
                   {activePillar.label}
                 </span>
@@ -263,13 +263,6 @@ const About = () => {
           </div>
         </div>
       </section>
-
-      {/* Minimal Footer */}
-      <footer className="border-t border-black/10 py-8 px-6 md:px-10 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6A6055]">
-        <span className="font-serif text-base text-[#1E1B18]">Hologram</span>
-        <span>Architectural Wall Paints • Crafted for living light</span>
-        <span>© {new Date().getFullYear()} Hologram</span>
-      </footer>
     </div>
   );
 };

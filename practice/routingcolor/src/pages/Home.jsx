@@ -108,7 +108,7 @@ const Home = () => {
           {/* Left Typographic Column */}
           <div className="lg:col-span-6 space-y-7">
             <div className="flex items-center gap-3">
-              <span className="h-[1px] w-10 bg-yellow-700" />
+              <span className="h-px w-10 bg-yellow-700" />
               <span className="text-xs font-semibold uppercase tracking-[0.22em] text-yellow-800">
                 Architectural Color House
               </span>
@@ -173,7 +173,7 @@ const Home = () => {
             <div className="relative rounded-3xl overflow-hidden shadow-[0_24px_60px_-20px_rgba(30,27,24,0.22)] border border-black/10">
               {/* Simulated painted wall with architectural arch & light beam */}
               <div
-                className="relative h-[440px] sm:h-[520px] transition-colors duration-700 flex flex-col justify-between p-7 sm:p-9"
+                className="relative h-110 sm:h-130 transition-colors duration-700 flex flex-col justify-between p-7 sm:p-9"
                 style={{ backgroundColor: activeShade.hex }}
               >
                 {/* Time-of-day lighting overlay */}
@@ -397,13 +397,6 @@ const Home = () => {
           </button>
         </div>
       </section>
-
-      {/* Minimal Footer */}
-      <footer className="border-t border-black/10 py-8 px-6 md:px-10 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6A6055]">
-        <span className="font-serif text-base text-[#1E1B18]">Hologram</span>
-        <span>Architectural Wall Paints • Crafted for living light</span>
-        <span>© {new Date().getFullYear()} Hologram</span>
-      </footer>
     </div>
   );
 };
