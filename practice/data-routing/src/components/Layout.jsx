@@ -1,12 +1,16 @@
 import React from 'react'
 import { Outlet } from 'react-router';
 import Navbar from './Navbar';
+import Footer from '../pages/Footer';
 
 const Layout = () => {
   return (
-    <div>
+    <div className='flex min-h-screen flex-col'>
         <Navbar />
-        <Outlet />
+        <main className='relative flex-1'>
+          <Outlet />
+        </main>
+        <Footer />
     </div>
   )
 }
