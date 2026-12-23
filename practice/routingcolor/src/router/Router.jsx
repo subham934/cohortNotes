@@ -8,6 +8,9 @@ import Course from '../pages/Course';
 import Mobile from '../pages/Mobile';
 import Laptop from '../pages/Laptop';
 import Error from '../pages/Error';
+import Auth from '../pages/Auth';
+import Login from '../pages/Login';
+import Register from '../pages/Register';
 export const Router = createBrowserRouter([
   {
     path: '/',
@@ -26,27 +29,41 @@ export const Router = createBrowserRouter([
         element: <Service />,
         children: [
           {
-            path: "mobile",
-            element: <Mobile/>,
+            path: 'mobile',
+            element: <Mobile />,
           },
           {
-            path: "laptop",
-            element: <Laptop/>
-          }
+            path: 'laptop',
+            element: <Laptop />,
+          },
         ],
       },
       {
         path: '/course',
-        element: <Course/>,
+        element: <Course />,
       },
       {
         path: '/contact',
-        element: <Contact/>,
-      }
+        element: <Contact />,
+      },
+      {
+        path: '/auth',
+        element: <Auth />,
+        children: [
+          {
+            path: 'login',
+            element: <Login />,
+          },
+          {
+            path: 'register',
+            element: <Register />,
+          },
+        ],
+      },
     ],
   },
   {
-    path: "*",
-    element: <Error/>,
-  }
+    path: '*',
+    element: <Error />,
+  },
 ]);
