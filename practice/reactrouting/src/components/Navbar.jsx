@@ -46,6 +46,16 @@ const Navbar = () => {
         >
           Contact
         </NavLink>
+        <NavLink
+          className={({ isActive }) =>
+            isActive
+              ? 'text-yellow-600 underline underline-offset-8 decoration-2'
+              : ''
+          }
+          to="/course"
+        >
+          Course
+        </NavLink>
       </nav>
     </div>
   );

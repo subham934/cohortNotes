@@ -6,6 +6,8 @@ import Contact from './pages/Contact';
 import Navbar from './components/Navbar';
 import Mobile from './pages/Mobile';
 import Laptop from './pages/Laptop';
+import Course from './pages/Course';
+import CourseDetail from './pages/CourseDetail';
 
 const App = () => {
   return (
@@ -19,6 +21,8 @@ const App = () => {
           <Route path="mobile" element={<Mobile />} />
           <Route path="/service/laptop" element={<Laptop />} />
         </Route>
+        <Route path="/course" element={<Course />} />
+        <Route path="/course/:id" element={<CourseDetail />} />
         <Route
           path="*"
           element={
