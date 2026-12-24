@@ -1,9 +1,10 @@
 import { createBrowserRouter } from 'react-router';
 import Home from '../pages/Home';
 import Games from '../pages/Games';
+import GamesDetails from '../pages/GamesDetails';
 import Favorite from '../pages/Favorite';
 import MainLayout from '../layout/MainLayout';
-import { gamesLoader } from '../service/gamesLoader';
+import { gameDetailLoader, gamesLoader } from '../service/gamesLoader';
 
 export const AppRouter = createBrowserRouter([
   {
@@ -23,6 +24,11 @@ export const AppRouter = createBrowserRouter([
       {
         path: 'favorite',
         element: <Favorite />,
+      },
+      {
+        path: 'gamesdetails/:id',
+        element: <GamesDetails />,
+        loader: gameDetailLoader,
       },
     ],
   },

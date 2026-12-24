@@ -1,7 +1,10 @@
 import { Star } from 'lucide-react';
 import React from 'react';
+import { useNavigate } from 'react-router';
 
 const Card = ({ game }) => {
+  const navigate = useNavigate();
+
   return (
     <div
       className="group w-full overflow-hidden rounded-xl border border-zinc-800
@@ -21,13 +24,13 @@ const Card = ({ game }) => {
       {/* Game Details */}
       <div className="p-4">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-lg font-semibold tracking-tight">
-            {game.name}
-          </h2>
+          <h2 className="text-lg font-semibold tracking-tight">{game.name}</h2>
 
           <div className="flex items-center gap-1 rounded-md bg-yellow-400/10 px-2 py-1">
             <Star size={15} className="fill-yellow-400 text-yellow-400" />
-            <span className="text-sm font-medium text-yellow-400">{game.rating}</span>
+            <span className="text-sm font-medium text-yellow-400">
+              {game.rating}
+            </span>
           </div>
         </div>
 
@@ -36,6 +39,7 @@ const Card = ({ game }) => {
         </p>
 
         <button
+          onClick={() => navigate(`/gamesdetails/${game.id}`)}
           className="mt-4 w-full cursor-pointer rounded-lg bg-violet-600
                            py-2 text-sm font-semibold text-white transition-colors
                            duration-300 hover:bg-violet-500"
