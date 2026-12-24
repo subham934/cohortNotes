@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react'
+import { useLoaderData } from 'react-router'
 import {api} from '../config/api'
 import Buttons from '../components/Buttons'
 import Card from '../components/Card'
@@ -6,17 +7,8 @@ import Card from '../components/Card'
 
 const Home = () => {
 
-
-    const getGames = async () => {
-        const response = await api.get()
-        console.log(response.data)
-        return response.data
-    }
-
-    useEffect(() => {
-        getGames()
-    }, [])
-
+  const {data} = useLoaderData()
+    console.log(data)
   return (
     <div className="w-full min-h-screen text-white px-6 py-12 lg:px-10">
       <div className="mx-auto">
@@ -25,7 +17,12 @@ const Home = () => {
       </div>
       <Buttons/>
 
-      <Card/>
+
+      <div className="grid grid-cols-1 gap-4 justify-items-start md:grid-cols-2 lg:grid-cols-3">
+        {data.results.map((game) => (
+          <Card key={game.id} game={game} />
+        ))}
+      </div>
     </div>
   )
 }
