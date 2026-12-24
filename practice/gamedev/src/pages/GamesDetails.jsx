@@ -36,7 +36,7 @@ const GamesDetails = () => {
           {
             id: game.id,
             name: game.name,
-            image: game.background_image,
+            background_image: game.background_image,
           },
         ];
 
