@@ -6,24 +6,37 @@ app.use(express.json());
 
 const notes = [];
 
+
+app.get("/", (req, res) => {
+  res.send("Hello World");
+});
+
 app.post('/notes', (req, res) => {
   const note = req.body;
   notes.push(note);
-  res.send('Note added successfully');
+   res.status(201).json({
+    message: "Note added successfully",
+  });
 });
 
 app.get('/notes', (req, res) => {
-  res.json(notes);
+  res.status(200).json({
+    notes: notes,
+  });
 });
 
 app.delete('/notes/:index', (req, res) => {
   const index = req.params.index;
   if (index >= 0 && index < notes.length) {
+    // delete notes[req.params.mama]
     notes.splice(index, 1);
-    // delete notes[req.params.index];
-    res.send('Note deleted successfully');
+    res.status(204).json({
+      message: 'Note deleted successfully',
+    });
   } else {
-    res.status(404).send('Note not found');
+    res.status(404).json({
+      message: 'Note not found',
+    });
   }
 });
 
@@ -32,9 +45,13 @@ app.patch('/notes/:index', (req, res) => {
   //   const updatedNote = req.body;
   if (index >= 0 && index < notes.length) {
     notes[req.params.index].number = req.body.number;
-    res.send('Note updated successfully');
+    res.status(200).json({
+      message: 'Note updated successfully',
+    });
   } else {
-    res.status(404).send('Note not found');
+    res.status(404).json({
+      message: 'Note not found',
+    });
   }
 });
 
