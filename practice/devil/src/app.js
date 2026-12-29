@@ -28,7 +28,7 @@ app.get('/notes', (req, res) => {
 app.delete('/notes/:index', (req, res) => {
   const index = req.params.index;
   if (index >= 0 && index < notes.length) {
-    // delete notes[req.params.mama]
+    // delete notes[req.params.index]
     notes.splice(index, 1);
     res.status(204).json({
       message: 'Note deleted successfully',
