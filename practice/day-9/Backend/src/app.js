@@ -1,7 +1,9 @@
 const express = require('express');
 const noteModel = require('./models/note.model');
+const cors = require('cors');
 const app = express();
 app.use(express.json());
+app.use(cors());
 
 /**
  * GET /api/notes
@@ -72,7 +74,7 @@ app.patch('/api/notes/:id', async (req, res) => {
   try {
     const note = await noteModel.findByIdAndUpdate(
       id,
-      { description } ,// Update only the description field, we need to send description as object in the request body
+      { description }, // Update only the description field, we need to send description as object in the request body
       { new: true } // Return the updated document
     );
 
