@@ -5,7 +5,9 @@
   box-sizing: border-box;
 }
 
-html, body, #root {
+html,
+body,
+#root {
   height: 100%;
   width: 100%;
   font-family: Arial, Helvetica, sans-serif;
@@ -16,18 +18,117 @@ html {
   color: #ffffff;
 }
 
-.note{
+.note {
   background-color: #333333;
   padding: 1rem;
-  border-radius: .9rem;
+  border-radius: 0.9rem;
   max-width: 20rem;
   color: #ffffff;
+  position: relative; /* Anchors the absolute button inside each card */
+  padding: 1.25rem 2.25rem 1.25rem 1.25rem; /* Extra right padding so text doesn't overlap the X */
 }
 
-.notes{
+.notes {
   display: flex;
   flex-wrap: wrap;
   margin-inline: 1rem;
   gap: 1rem;
   padding-block: 1rem;
+}
+
+.note-create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1rem;
+  background-color: #333333;
+  padding-block: 1rem;
+  padding-inline: 3rem;
+  border-radius: 0.9rem;
+}
+
+.note-create-form input {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  border: none;
+  outline: none;
+  background-color: #555555;
+  color: #ffffff;
+}
+
+.note-create-form button {
+  padding: 0.875rem 1.5rem;
+  border-radius: 0.5rem;
+  border: none;
+  outline: none;
+  background-color: #2563eb; /* Modern slate blue (or use #27272a for sleek dark gray) */
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 0.95rem;
+  width: fit-content;
+  align-self: center;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.08);
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.note-create-form button:hover {
+  background-color: #1d4ed8;
+  box-shadow:
+    0 6px 12px rgba(37, 99, 235, 0.25),
+    0 2px 4px rgba(0, 0, 0, 0.1);
+  /* transform: translateY(-1px); */
+}
+
+.note-create-form button:active {
+  background-color: #1e40af;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transform: translateY(1px) scale(0.98);
+}
+
+.note-create-form button:focus-visible {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4);
+}
+
+
+.note-delete-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+
+  width: 1.75rem;
+  height: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: #777777;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.note-delete-btn:hover {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.note-delete-btn:active {
+  transform: scale(0.9);
+}
+
+.note-delete-btn:focus-visible {
+  outline: 2px solid #dc2626;
+  outline-offset: 2px;
 }

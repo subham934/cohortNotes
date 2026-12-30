@@ -1,10 +1,12 @@
 const express = require('express');
 const noteModel = require('./models/note.model');
 const cors = require('cors');
+const path = require('path');
 const app = express();
+
 app.use(express.json());
 app.use(cors());
-
+app.use(express.static("./public"));
 /**
  * GET /api/notes
  * Fetch all notes
@@ -87,4 +89,10 @@ app.patch('/api/notes/:id', async (req, res) => {
   }
 });
 
+// console.log(__dirname)
+app.use("*name", (req, res) => {
+  res.sendFile(path.join(__dirname, "..", "/public/index.html"));
+});
+
 module.exports = app;
+
